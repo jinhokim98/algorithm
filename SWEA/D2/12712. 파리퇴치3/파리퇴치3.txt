@@ -1,0 +1,32 @@
+t = int(input())
+
+plus_directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]
+x_directions = [[-1, -1], [-1, 1], [1, -1], [1, 1]]
+
+def kill_by_directions(directions, matrix, i, j):
+    kill = matrix[i][j]
+
+    for dx, dy in directions:
+        for k in range(1, m):
+            nx = i + dx * k
+            ny = j + dy * k
+
+            if 0 <= nx < n and 0 <= ny < n:
+                kill += matrix[nx][ny]
+            else:
+                break
+
+    return kill
+
+for test_case_n in range(t):
+    n, m = list(map(int, input().split(" ")))
+    matrix = [list(map(int, input().split())) for _ in range(n)]
+    
+    answer = 0
+    for i in range(n):
+        for j in range(n):
+            answer = max(answer, kill_by_directions(plus_directions, matrix, i, j))
+            answer = max(answer, kill_by_directions(x_directions, matrix, i, j))
+
+    print(f"#{test_case_n + 1} {answer}")
+            
