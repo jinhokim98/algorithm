@@ -28,12 +28,6 @@ for test_case_n in range(t):
 
         _270deg.append(number)
 
-    answer = []
-    for i in range(n):
-        answer.append(_90deg[i])
-        answer.append(_180deg[i])
-        answer.append(_270deg[i])
-
     print(f"#{test_case_n + 1}")
     for i in range(n):
         print(_90deg[i], _180deg[i], _270deg[i])
