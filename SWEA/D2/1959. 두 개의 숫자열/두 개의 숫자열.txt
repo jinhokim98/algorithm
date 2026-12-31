@@ -1,0 +1,17 @@
+import math
+t = int(input())
+
+for i in range(t):
+    n, m = list(map(int, input().split(" ")))
+    n_list = list(map(int, input().split(" ")))
+    m_list = list(map(int, input().split(" ")))
+    answer = -math.inf
+    
+    if n > m:
+	    n_list, m_list = m_list, n_list
+        
+    for j in range(len(m_list) - len(n_list) + 1):
+        result = sum(x * y for x, y in zip(n_list, m_list[j:j+n]))
+        answer = max(answer, result)
+    
+    print(f"#{i + 1} {answer}")
