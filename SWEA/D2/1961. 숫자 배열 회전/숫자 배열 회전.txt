@@ -1,0 +1,39 @@
+t = int(input())
+
+for test_case_n in range(t):
+    n = int(input())
+    number_list = [list(map(int, input().split(" "))) for _ in range(n)]
+    
+    _90deg = []
+    for j in range(n):
+        number = ""
+        for i in range(n - 1, -1, -1):
+            number += str(number_list[i][j])
+
+        _90deg.append(number)
+
+    _180deg = []
+    for i in range(n - 1, -1, -1):
+        number = ""
+        for j in range(n - 1, -1, -1):
+            number += str(number_list[i][j])
+
+        _180deg.append(number)
+
+    _270deg = []
+    for j in range(n - 1, -1, -1):
+        number = ""
+        for i in range(n):
+            number += str(number_list[i][j])
+
+        _270deg.append(number)
+
+    answer = []
+    for i in range(n):
+        answer.append(_90deg[i])
+        answer.append(_180deg[i])
+        answer.append(_270deg[i])
+
+    print(f"#{test_case_n + 1}")
+    for i in range(n):
+        print(_90deg[i], _180deg[i], _270deg[i])
